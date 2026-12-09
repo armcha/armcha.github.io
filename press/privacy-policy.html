@@ -19,7 +19,7 @@
   </head>
   <body>
     <h1>Privacy Policy</h1>
-    <p><strong>Hydraulic Press: Crush It</strong> (package <code>app.press.game</code>)<br />Last updated: 7 December 2026</p>
+    <p><strong>Hydraulic Press: Crush It</strong> (package <code>app.press.game</code>)<br />Last updated: 9 December 2026</p>
 
     <h2>Summary</h2>
     <p>
@@ -57,6 +57,10 @@
       the item and the press), "a job started" and "a job ended" (with its stars), and the total of your career stars.
       From version 1.9 it also sends how long the game took to load, which error screen showed (if one did), and how long
       CRUSH was held in your first touches before your first crushed item.
+      From version 2.8, when the game ended unexpectedly the last time it ran (it crashed, or Android closed it because it
+      stopped responding), it sends one more event at its next start: why it ended (the reason Android gives, from
+      Android 11) and what the game was showing then (the screen, the item, the press, the graphics settings, how long it
+      had run, and its version). It sends no crash dump or stack trace.
       Firebase also collects the following data, sent encrypted:
     </p>
     <ul>
@@ -148,7 +152,10 @@
     <p>
       The game keeps its settings, your career stars, your coins, presses and items, the "Remove ads" answer of Google Play, some counts of play (for
       example, of crushed items: they decide when the first ads may show and how far your achievements are) and a small amount of game state (for example, the settled liquid of the last
-      run) on your device. Apart from the analytics above (which send the total of your stars) and the Google Play Games
+      run) on your device. From version 2.8 it also keeps a short note of what it shows while it runs (the one the
+      analytics send after an unexpected end); from Android 11 it gives Android the same note, which Android keeps with its
+      record of how the app last ended. Apart from the analytics above (which send the total of your stars and that note
+      after an unexpected end) and the Google Play Games
       cloud save (only while you are signed in), this data never leaves your
       device. The copy on your device is deleted when you uninstall the app or clear its storage; the cloud save stays in
       your Google account until you delete it there.
